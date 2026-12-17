@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#29231f">
+<title>منوی کافه پاسارگاد | Cafe Pasargad</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
+:root{--ink:#29231f;--muted:#81766d;--cream:#f7f3ed;--paper:#fffdfa;--line:#e9e1d7;--accent:#a87950;--lime:#d8ff3e}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:150px}body{margin:0;background:var(--cream);color:var(--ink);font-family:'Vazirmatn',Tahoma,sans-serif}
+button,input{font:inherit}.top{background:var(--ink);color:#fff;padding:22px 18px 18px;text-align:center}.brandmark{width:46px;height:46px;border:1px solid #bda58e;border-radius:15px;display:grid;place-items:center;margin:0 auto 9px;font-size:23px;color:#e5c7a8}.top h1{font-size:23px;letter-spacing:.2px;margin:0;font-weight:800}.top p{font-size:11px;color:#c9bdb2;margin:4px 0 0;letter-spacing:1.5px}
+.toolbar{position:sticky;top:0;z-index:20;background:#29231ff2;backdrop-filter:blur(12px);padding:10px 14px;display:flex;gap:9px;align-items:center;box-shadow:0 4px 18px #00000012}.lang{border:1px solid #b99b7d;color:#fff;background:transparent;border-radius:30px;padding:8px 14px;white-space:nowrap;font-size:12px;cursor:pointer}.search{width:100%;border:1px solid #ffffff25;background:#ffffff12;color:white;border-radius:30px;padding:9px 14px;outline:none;font-size:12px}.search::placeholder{color:#c7bbb0}
+.nav{display:flex;gap:8px;overflow-x:auto;padding:13px 14px;background:var(--paper);scrollbar-width:none;border-bottom:1px solid var(--line);position:sticky;top:53px;z-index:15}.nav::-webkit-scrollbar{display:none}.nav a{white-space:nowrap;text-decoration:none;color:#665a50;background:#f2ece4;border-radius:30px;padding:7px 12px;font-size:12px}.nav a:hover{background:var(--ink);color:#fff}
+main{max-width:900px;margin:auto;padding:18px 14px 50px}.intro{text-align:center;color:var(--muted);font-size:12px;margin:2px 0 20px}
+.category{margin:0 0 28px;scroll-margin-top:125px}.hero{height:170px;border-radius:18px;overflow:hidden;position:relative;background:#b9a28d;margin-bottom:12px}.hero img{width:100%;height:100%;object-fit:cover;display:block}.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#17110dcc,transparent 72%)}.hero h2{position:absolute;z-index:1;bottom:13px;right:17px;color:white;font-size:22px;margin:0;text-shadow:0 2px 8px #0008}.hero small{position:absolute;z-index:1;bottom:19px;left:17px;color:#fff;font-size:10px;letter-spacing:1px}
+.items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.item{background:var(--paper);border:1px solid var(--line);border-radius:13px;padding:12px 13px;min-width:0}.itemtop{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}.name{font-size:13px;font-weight:700;line-height:1.8}.price{font-size:12px;font-weight:800;white-space:nowrap;color:#8b603e;direction:rtl}.desc{font-size:10.5px;color:var(--muted);line-height:1.9;margin-top:5px}.tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:7px}.tag{font-size:9px;font-weight:700;border-radius:5px;padding:3px 7px;background:var(--lime);color:#25251c}.tag.special{background:#e8d4c0;color:#62452e}.tag.unavailable{background:#f4d5d2;color:#9b3028}.empty{display:none;text-align:center;color:var(--muted);padding:25px}.notice{background:#eee5da;border-radius:14px;padding:15px 16px;font-size:11px;line-height:2;color:#67584b;margin-top:25px}.footer{text-align:center;color:#8b8076;font-size:10px;padding:20px 10px 30px}.footer strong{color:var(--ink)}.sectionnote{font-size:10px;color:var(--muted);margin:0 2px 9px}
+@media(max-width:560px){.top{padding-top:18px}.top h1{font-size:20px}.hero{height:145px}.items{grid-template-columns:1fr}.item{padding:11px 13px}.nav{top:52px}.toolbar{padding:9px 11px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brandmark">پ</div>
+  <h1>کافه پاسارگاد</h1>
+  <p>CAFE PASARGAD</p>
+</header>
+<div class="toolbar">
+  <button class="lang" id="langBtn" type="button">ENGLISH</button>
+  <input class="search" id="search" type="search" placeholder="جست‌وجو در منو..." aria-label="جست‌وجو">
+</div>
+<nav class="nav" id="nav"></nav>
+<main>
+  <p class="intro" id="intro">برای دیدن منو، دسته‌بندی موردنظرتان را انتخاب کنید یا صفحه را به پایین اسکرول کنید.</p>
+  <div id="menu"></div>
+  <div class="empty" id="empty">موردی پیدا نشد.</div>
+  <div class="notice" id="notice">خمیر پیتزا به‌صورت روزانه و تازه در آشپزخانه تهیه می‌شود.<br>لطفاً در صورت داشتن حساسیت غذایی، حتماً به ما اطلاع دهید.</div>
+</main>
+<footer class="footer">با مهر، <strong>کافه پاسارگاد</strong> · <span dir="ltr">PASARGAD COMPLEX</span></footer>
+<script>
+const photo=(id)=>`https://images.unsplash.com/${id}?auto=format&fit=crop&w=1200&q=75`;
+const categories=[
+{id:'starters',fa:'پیش‌غذا',en:'Starters',photo:photo('photo-1573080496219-bb080dd4f877'),items:[
+['سیب‌زمینی','French Fries','سیب‌زمینی سرخ‌شده','Crispy fried potatoes',300],
+['سیب قارچ پنیر','Mushroom & Cheese Fries','سیب‌زمینی، قارچ و پنیر','Fries, mushrooms and cheese',430],
+['سیب آلفردو','Alfredo Fries','سیب‌زمینی با سس آلفردو','Fries with creamy Alfredo sauce',400],
+['اسپیشیال فرایز','Special Fries','سیب‌زمینی با تاپینگ مخصوص','Fries with house special toppings',600],
+['سیب دیپ','Dip Fries','سیب‌زمینی با سس دیپ','Fries served with dip sauce',400],
+['سالاد سزار (مرغ گریل)','Grilled Chicken Caesar Salad','کاهو، مرغ گریل، سس سزار و نان کروتان','Lettuce, grilled chicken, Caesar dressing and croutons',650],
+['سالاد سزار (مرغ سوخاری)','Crispy Chicken Caesar Salad','کاهو، مرغ سوخاری، سس سزار و نان کروتان','Lettuce, crispy chicken, Caesar dressing and croutons',700],
+['نان سیر','Garlic Bread','نان، سیر و کره','Bread, garlic and butter',680],
+['بیکن فرایز','Bacon Fries','سیب‌زمینی و بیکن','Fries and bacon',650],
+['آلفردو فرایز','Alfredo Fries','سیب‌زمینی و سس خامه‌ای آلفردو','Fries and creamy Alfredo sauce',480]]},
+{id:'burgers',fa:'برگر',en:'Burgers',photo:photo('photo-1568901346375-23c9450c58cd'),items:[
+['کلاسیک برگر','Classic Burger','برگر گوشت، نان برگر و مخلفات','Beef patty, burger bun and toppings',700],
+['چیز برگر','Cheeseburger','برگر گوشت، پنیر و مخلفات','Beef patty, cheese and toppings',850],
+['ماشروم برگر','Mushroom Burger','برگر گوشت، قارچ و مخلفات','Beef patty, mushrooms and toppings',850],
+['زینگر برگر','Zinger Burger','مرغ سوخاری اسپایسی و مخلفات','Spicy crispy chicken and toppings',930],
+['مگا چیز برگر','Mega Cheeseburger','برگر گوشت، پنیر و مخلفات','Beef patty, cheese and toppings',1130],
+['آلفردو برگر','Alfredo Burger','برگر گوشت با سس آلفردو','Beef patty with Alfredo sauce',800],
+['مگا آلفردو برگر','Mega Alfredo Burger','برگر گوشت، سس آلفردو و مخلفات','Beef patty, Alfredo sauce and toppings',930],
+['بیکن برگر','Bacon Burger','برگر گوشت، بیکن و مخلفات','Beef patty, bacon and toppings',880],
+['مگا بیکن برگر','Mega Bacon Burger','برگر گوشت، بیکن و مخلفات','Beef patty, bacon and toppings',980],
+['کارامالیز برگر','Caramelized Burger','برگر گوشت و پیاز کاراملی','Beef patty and caramelized onions',830],
+['مگا کارامالیس برگر','Mega Caramelized Burger','برگر گوشت، پیاز کاراملی و مخلفات','Beef patty, caramelized onions and toppings',980]]},
+{id:'pasta',fa:'پاستا',en:'Pasta',photo:photo('photo-1473093295043-cdd812d0e601'),items:[
+['پنه چیکن پستو','Chicken Pesto Penne','پنه، مرغ و سس پستو','Penne pasta, chicken and pesto sauce',800],
+['پنه چیکن آلفردو','Chicken Alfredo Penne','پنه، مرغ و سس آلفردو','Penne pasta, chicken and Alfredo sauce',780],
+['پنه آلفردو','Alfredo Penne','پنه و سس خامه‌ای آلفردو','Penne pasta and creamy Alfredo sauce',700],
+['بیف آلفردو','Beef Alfredo','پاستا، گوشت بیف و سس آلفردو','Pasta, beef and Alfredo sauce',830]]},
+{id:'fried',fa:'سوخاری',en:'Crispy & Fried',photo:photo('photo-1562967914-608f82629710'),items:[
+['استریپس ۴ تکه','4-Piece Chicken Strips','۴ تکه فیله مرغ سوخاری','4 pieces of crispy chicken strips',780],
+['استریپس ۶ تکه','6-Piece Chicken Strips','۶ تکه فیله مرغ سوخاری','6 pieces of crispy chicken strips',950],
+['قارچ سوخاری','Fried Mushrooms','قارچ سوخاری ترد','Crispy fried mushrooms',650],
+['چیکن فرایز','Chicken Fries','مرغ سوخاری و سیب‌زمینی','Crispy chicken and fries',750]]},
+{id:'pizza',fa:'پیتزا',en:'Pizza',photo:photo('photo-1513104890138-7c749659a591'),items:[
+['چیکن پستو','Chicken Pesto','خمیر تازه، مرغ و سس پستو','Fresh dough, chicken and pesto sauce',1400],
+['چیکن آلفردو','Chicken Alfredo','خمیر تازه، مرغ و سس آلفردو','Fresh dough, chicken and Alfredo sauce',1300],
+['بیف آلفردو','Beef Alfredo','خمیر تازه، بیف و سس آلفردو','Fresh dough, beef and Alfredo sauce',1500],
+['هالوپپر','Jalapeño','خمیر تازه، پنیر و فلفل هالوپینو','Fresh dough, cheese and jalapeño',1280],
+['بیکن خامه','Creamy Bacon','خمیر تازه، بیکن و سس خامه‌ای','Fresh dough, bacon and creamy sauce',1380],
+['میکس','Mix Pizza','خمیر تازه و ترکیب مواد میکس','Fresh dough and mixed toppings',1300],
+['سوپریم','Supreme','خمیر تازه و ترکیب تاپینگ‌های سوپریم','Fresh dough and supreme toppings',1400],
+['ژامبون چدار','Cheddar Ham','خمیر تازه، ژامبون و پنیر چدار','Fresh dough, ham and cheddar cheese',1380],
+['سیر استیک','Garlic Steak','خمیر تازه، استیک و طعم سیر','Fresh dough, steak and garlic',1500]]},
+{id:'drinks',fa:'نوشیدنی',en:'Soft Drinks',photo:photo('photo-1532634896-26909d0d4b8b'),items:[
+['کوکا','Coca-Cola','نوشابه قوطی کوکا','Coca-Cola soft drink',120],
+['اسپرایت','Sprite','نوشابه قوطی اسپرایت','Sprite soft drink',120],
+['فانتا','Fanta','نوشابه قوطی فانتا','Fanta soft drink',120],
+['هی‌دی','Hey Day','نوشیدنی هی‌دی','Hey Day drink',130],
+['آب معدنی','Mineral Water','آب معدنی','Bottled mineral water',30]]},
+{id:'coffeehot',fa:'قهوه گرم',en:'Hot Coffee',photo:photo('photo-1442512595331-e89e73853f31'),dual:true,items:[
+['اسپرسو','Espresso','قهوه اسپرسو','Espresso coffee',null,210,295],
+['آمریکانو','Americano','اسپرسو و آب داغ','Espresso and hot water',null,220,295],
+['رومانو','Romano','اسپرسو با طعم لیمو','Espresso with a hint of lemon',null,275,340],
+['کاپوچینو','Cappuccino','اسپرسو، شیر و فوم شیر','Espresso, milk and milk foam',null,275,350],
+['لته','Latte','اسپرسو و شیر بخار داده‌شده','Espresso and steamed milk',null,285,350],
+['ماکیاتو','Macchiato','اسپرسو با مقدار کمی فوم شیر','Espresso with a little milk foam',null,310,385],
+['موکا','Mocha','اسپرسو، شیر و شکلات','Espresso, milk and chocolate',null,315,380],
+['آفوگاتو','Affogato','اسپرسو و بستنی','Espresso and ice cream',null,285,360],
+['هایپ اسپرسو','Hype Espresso','اسپرسو و نوشیدنی انرژی‌زا','Espresso and energy drink',null,320,390],
+['اسپرسو اسپریدز','Espresso Spreads','اسپرسو اسپریدز','Espresso spreads',290]]},
+{id:'coffeecold',fa:'قهوه سرد',en:'Iced Coffee',photo:photo('photo-1461023058943-07fcbe16d735'),dual:true,items:[
+['آیس آمریکانو','Iced Americano','اسپرسو و آب سرد','Espresso and cold water',null,220,320],
+['آیس لته','Iced Latte','اسپرسو و شیر سرد','Espresso and cold milk',null,295,365],
+['آیس رومانو','Iced Romano','اسپرسو با طعم لیمو و یخ','Espresso, lemon and ice',null,285,355],
+['آیس موکا','Iced Mocha','اسپرسو، شیر، شکلات و یخ','Espresso, milk, chocolate and ice',null,325,390],
+['آیس ماکیاتو','Iced Macchiato','اسپرسو و شیر سرد','Espresso and cold milk',null,320,380],
+['آفوگاتو','Affogato','اسپرسو و بستنی','Espresso and ice cream',null,285,360],
+['آیس ولوت','Iced Velvet','نوشیدنی قهوه سرد مخصوص','House iced coffee drink',null,398,420]]},
+{id:'milkhot',fa:'نوشیدنی گرم بر پایه شیر',en:'Hot Milk-Based Drinks',photo:photo('photo-1511920170033-f8396924c348'),items:[
+['هات نوتلا','Hot Nutella','شیر داغ و نوتلا','Hot milk and Nutella',310],
+['هات چاکلت','Hot Chocolate','شیر و شکلات داغ','Milk and hot chocolate',295],
+['کرک','Karak','چای کرک با شیر و ادویه','Karak tea with milk and spices',295],
+['ماسالا','Masala','چای ماسالا با شیر و ادویه','Masala tea with milk and spices',295],
+['بیسکوف','Biscoff','شیر و طعم بیسکوف','Milk and Biscoff spread',320],
+['پسته زعفران','Pistachio Saffron','شیر، پسته و زعفران','Milk, pistachio and saffron',360]]},
+{id:'milkice',fa:'نوشیدنی سرد بر پایه شیر',en:'Cold Milk-Based Drinks',photo:photo('photo-1572490122747-3968b75cc699'),items:[
+['آیس چاکلت','Iced Chocolate','شیر سرد، شکلات و یخ','Cold milk, chocolate and ice',320],
+['آیس کوکوچاکلت','Iced Coco Chocolate','شیر سرد، شکلات و نارگیل','Cold milk, chocolate and coconut',340],
+['پسته زعفران','Pistachio Saffron','شیر سرد، پسته و زعفران','Cold milk, pistachio and saffron',365],
+['آیس لوتوس','Iced Lotus','شیر سرد و بیسکوف لوتوس','Cold milk and Lotus spread',330]]},
+{id:'syrup',fa:'سیروپ',en:'Syrups',photo:photo('photo-1513558161293-cdaf765edfd4'),items:[
+['کارامل','Caramel','افزودنی سیروپ کارامل','Caramel syrup add-on',40],
+['وانیل','Vanilla','افزودنی سیروپ وانیل','Vanilla syrup add-on',40],
+['فندق','Hazelnut','افزودنی سیروپ فندق','Hazelnut syrup add-on',40]]},
+{id:'tea',fa:'دمنوش و چایی',en:'Tea & Herbal Infusions',photo:photo('photo-1544787219-7f47ccb76574'),items:[
+['چای سیاه دمی','Brewed Black Tea','چای سیاه دم‌کشیده','Freshly brewed black tea',120],
+['چای زعفران','Saffron Tea','چای و زعفران','Tea and saffron',180],
+['چای ترش','Hibiscus Tea','دمنوش چای ترش','Hibiscus infusion',170],
+['سیب به دارچین','Apple & Cinnamon','سیب و دارچین','Apple and cinnamon infusion',187],
+['نعنا گل گاوزبان','Mint & Borage','نعنا و گل گاوزبان','Mint and borage infusion',180],
+['لیمو عسل','Lemon & Honey','لیمو و عسل','Lemon and honey',190],
+['به لیمو','Lemon Verbena','دمنوش به‌لیمو','Lemon verbena infusion',160]]},
+{id:'mocktail',fa:'ماکتیل',en:'Mocktails',photo:photo('photo-1513558161293-cdaf765edfd4'),items:[
+['لیموناد','Lemonade','لیمو، آب گازدار و یخ','Lemon, sparkling water and ice',275],
+['موهیتو','Mojito','لیمو، نعنا و آب گازدار','Lime, mint and sparkling water',295],
+['پیناکولادا','Piña Colada','آناناس و نارگیل','Pineapple and coconut',320],
+['رد موهیتو','Red Mojito','لیمو، نعنا و طعم میوه‌ای قرمز','Lime, mint and red fruit flavor',330],
+['بلو موهیتو','Blue Mojito','لیمو، نعنا و سیروپ آبی','Lime, mint and blue syrup',320],
+['لو استوری','Love Story','ترکیب میوه‌ای مخصوص','House special fruity mix',320],
+['بلو سامر','Blue Summer','ترکیب خنک میوه‌ای با سیروپ آبی','Refreshing fruit mix with blue syrup',340],
+['آیریس','Iris','ماکتیل میوه‌ای مخصوص','House special fruity mocktail',360],
+['رد بلو','Red Blue','ترکیب طعم‌های قرمز و آبی','Red and blue flavored mix',290]]},
+{id:'smoothie',fa:'اسموتی',en:'Smoothies',photo:photo('photo-1505252585461-04db1eb84625'),items:[
+['سیب کیوی','Apple Kiwi','سیب و کیوی میکس‌شده','Blended apple and kiwi',400],
+['آناناس انبه','Pineapple Mango','آناناس و انبه میکس‌شده','Blended pineapple and mango',420],
+['پرتقال توت‌فرنگی','Orange Strawberry','پرتقال و توت‌فرنگی میکس‌شده','Blended orange and strawberry',420],
+['سان‌شاین','Sunshine','ترکیب میوه‌ای سان‌شاین','Sunshine fruit blend',420],
+['موز توت‌فرنگی','Banana Strawberry','موز و توت‌فرنگی میکس‌شده','Blended banana and strawberry',420],
+['اسموتی فصل','Seasonal Smoothie','ترکیب میوه‌های فصل','Seasonal fruit blend',440]]},
+{id:'shake',fa:'شیک',en:'Milkshakes',photo:photo('photo-1572490122747-3968b75cc699'),items:[
+['شکلات','Chocolate','شیر، بستنی و شکلات','Milk, ice cream and chocolate',395],
+['نوتلا','Nutella','شیر، بستنی و نوتلا','Milk, ice cream and Nutella',420],
+['پینات کارامل','Peanut Caramel','شیر، بستنی، بادام‌زمینی و کارامل','Milk, ice cream, peanut and caramel',390],
+['پسته','Pistachio','شیر، بستنی و پسته','Milk, ice cream and pistachio',460],
+['وانیل','Vanilla','شیر، بستنی و وانیل','Milk, ice cream and vanilla',390],
+['انبه','Mango','شیر، بستنی و انبه','Milk, ice cream and mango',440],
+['توت‌فرنگی','Strawberry','شیر، بستنی و توت‌فرنگی','Milk, ice cream and strawberry',410],
+['نسکافه','Nescafe','شیر، بستنی و نسکافه','Milk, ice cream and Nescafe',385],
+['موز شکلات','Banana Chocolate','شیر، بستنی، موز و شکلات','Milk, ice cream, banana and chocolate',440],
+['نوتلا توت‌فرنگی','Nutella Strawberry','شیر، بستنی، نوتلا و توت‌فرنگی','Milk, ice cream, Nutella and strawberry',450],
+['بیسکو','Bisco','شیر، بستنی و بیسکویت','Milk, ice cream and biscuits',430]]},
+{id:'cold',fa:'سردنوش',en:'Cold Drinks',photo:photo('photo-1497534446932-c925b458314e'),items:[
+['آیس تی لیمو','Lemon Iced Tea','چای سرد و لیمو','Iced tea and lemon',260],
+['شربت ارم','Eram Sharbat','شربت ارم','Eram flavored sherbet',260],
+['شربت راز','Raz Sharbat','شربت راز','Raz flavored sherbet',260],
+['رز','Rose','نوشیدنی با طعم رز','Rose-flavored drink',260],
+['پرشین رد','Persian Red','نوشیدنی میوه‌ای پرشین رد','Persian Red fruit drink',260]]},
+{id:'dessert',fa:'دسر',en:'Desserts',photo:photo('photo-1578985545062-69928b1d9587'),items:[
+['تیرامیسو','Tiramisu','لایه‌های کرم، بیسکویت و قهوه','Layers of cream, biscuits and coffee',320],
+['کیک دبل چاکلت','Double Chocolate Cake','کیک شکلاتی با شکلات بیشتر','Chocolate cake with extra chocolate',310],
+['کیک شکلات','Chocolate Cake','کیک با طعم شکلات','Chocolate-flavored cake',310],
+['کیک هویج','Carrot Cake','کیک هویج و ادویه معطر','Carrot cake with warm spices',310],
+['چیز کیک نوتلا','Nutella Cheesecake','چیزکیک و نوتلا','Cheesecake and Nutella',310],
+['چیز کیک لوتوس','Lotus Cheesecake','چیزکیک و کرم لوتوس','Cheesecake and Lotus spread',310],
+['تارت پسته','Pistachio Tart','تارت و کرم پسته','Tart with pistachio cream',320],
+['کوکی','Cookie','کوکی تازه','Fresh cookie',140]]}
+];
+const money=n=>n.toLocaleString('en-US')+'';
+let english=false;
+const nav=document.getElementById('nav'),menu=document.getElementById('menu'),search=document.getElementById('search');
+function render(){
+ nav.innerHTML='';menu.innerHTML='';
+ const q=search.value.trim().toLocaleLowerCase();
+ let count=0;
+ categories.forEach(c=>{
+  const filtered=c.items.filter(it=>(it[english?1:0]+' '+it[english?3:2]).toLocaleLowerCase().includes(q));
+  if(!filtered.length)return;
+  count+=filtered.length;
+  const a=document.createElement('a');a.href='#'+c.id;a.textContent=english?c.en:c.fa;nav.append(a);
+  const section=document.createElement('section');section.className='category';section.id=c.id;
+  const hero=document.createElement('div');hero.className='hero';
+  const img=document.createElement('img');img.src=c.photo;img.alt=english?c.en:c.fa;img.loading='lazy';img.onerror=()=>{img.style.display='none';hero.style.background='#9b8068'};
+  const h=document.createElement('h2');h.textContent=english?c.en:c.fa;
+  const small=document.createElement('small');small.textContent='CAFE PASARGAD';
+  hero.append(img,h,small);section.append(hero);
+  if(c.dual){const note=document.createElement('p');note.className='sectionnote';note.textContent=english?'Prices: R / A':'قیمت‌ها به‌ترتیب R / A درج شده‌اند.';section.append(note)}
+  const grid=document.createElement('div');grid.className='items';
+  filtered.forEach(it=>{
+   const card=document.createElement('article');card.className='item';
+   const top=document.createElement('div');top.className='itemtop';
+   const name=document.createElement('div');name.className='name';name.textContent=it[english?1:0];
+   const price=document.createElement('div');price.className='price';
+   if(c.dual && it[5]!=null)price.textContent=`${money(it[5])} / ${money(it[6])} ${english?'K toman':'هزار تومان'}`;
+   else price.textContent=money(it[4])+' '+(english?'K toman':'هزار تومان');
+   top.append(name,price);card.append(top);
+   const desc=document.createElement('div');desc.className='desc';desc.textContent=it[english?3:2];card.append(desc);
+   // To add a label, add a final value to an item's array: "chef", "special", or "unavailable".
+   const status=it[it.length-1];
+   if(['chef','special','unavailable'].includes(status)){
+    const tags=document.createElement('div');tags.className='tags';const tag=document.createElement('span');
+    tag.className='tag '+(status==='special'?'special':status==='unavailable'?'unavailable':'');
+    tag.textContent=english?({chef:"CHEF'S PICK",special:'SPECIAL',unavailable:'UNAVAILABLE'}[status]):({chef:'پیشنهاد سرآشپز',special:'ویژه',unavailable:'ناموجود'}[status]);tags.append(tag);card.append(tags);
+   }
+   grid.append(card);
+  });
+  section.append(grid);menu.append(section);
+ });
+ document.getElementById('empty').style.display=count?'none':'block';
+ document.getElementById('notice').innerHTML=english?'Our pizza dough is prepared fresh daily in the kitchen.<br>Please inform us of any food allergies.':'خمیر پیتزا به‌صورت روزانه و تازه در آشپزخانه تهیه می‌شود.<br>لطفاً در صورت داشتن حساسیت غذایی، حتماً به ما اطلاع دهید.';
+ document.getElementById('intro').textContent=english?'Choose a category or scroll to explore our menu.':'برای دیدن منو، دسته‌بندی موردنظرتان را انتخاب کنید یا صفحه را به پایین اسکرول کنید.';
+ document.documentElement.lang=english?'en':'fa';document.documentElement.dir=english?'ltr':'rtl';
+ document.getElementById('langBtn').textContent=english?'فارسی':'ENGLISH';
+ search.placeholder=english?'Search the menu...':'جست‌وجو در منو...';
+}
+document.getElementById('langBtn').addEventListener('click',()=>{english=!english;render()});
+search.addEventListener('input',render);
+render();
+</script>
+</body>
+</html>
